@@ -1,0 +1,23 @@
+Open your index.html and make these 3 edits.
+
+EDIT 1 - in <head>, right after <title>HyperCon </title> add:
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#0f172a">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+
+EDIT 2 - just before </body> add:
+<script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => navigator.serviceWorker.register("sw.js"));
+}
+</script>
+
+EDIT 3 - bug fix (Engineering favorites/recent never load):
+Find this line near the top of your script:
+try{engFavorites=JSON.parse(localStorage.getItem('hypercon-eng-favorites')||'[]')...
+CUT that whole line, and PASTE it right AFTER the line that ends the CALCULATORS list
+(the line that starts with: const calculateEngineering=...)
+Reason: it uses CALCULATORS before CALCULATORS exists, so it silently fails.
+
+Also put your logo.jpg in this same folder.
